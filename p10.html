@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <form id="form">
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username">
+        <label for="Password">Password</label>
+        <input type="text" id="pwd">
+        <button type="submit">Submit</button>
+        <div id="result"></div>
+
+    </form>
+    <script>
+        $(document).ready(function(){
+            $("#form").on("submit",function(e){
+                e.preventDefault();
+                const username=$("#username").val();
+                const pwd=$("#pwd").val();
+                $("#result").text("You entered: Username:  " + username + ", Password: " + pwd);
+
+
+
+            })
+        })
+    </script>
+</body>
+</html>

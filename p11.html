@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sync</title>
+</head>
+<body>
+    <h2>Form</h2>
+    <hr>
+    <form id="form">
+        <label for="username">Username</label>
+        <input type="text" id="username">
+        <label for="password">Password</label>
+        <input type="password" id="password">
+        <button id="submit-btn">Submit</button>
+    </form>
+    <script>
+        const username=document.getElementById('username');
+        const password=document.getElementById('password');
+        const submitBtn=document.getElementById('submit-btn');
+        submitBtn.addEventListener('click',(e)=>{
+            e.preventDefault();
+            const usernameElement=username.value;
+            const userObj={
+                username:usernameElement,
+            }
+            const userObjString=JSON.stringify(userObj)
+            localStorage.setItem('userInfo',userObjString);
+            window.location.href='p12.html';
+
+        })
+    </script>
+</body>
+</html>

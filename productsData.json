@@ -1,0 +1,324 @@
+{
+  "products": [
+    {
+      "id": "p001",
+      "name": "Wireless Bluetooth Headphones",
+      "category": "Electronics",
+      "price": 59.99,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.5,
+        "review_count": 125
+      },
+      "features": [
+        "Noise Cancellation",
+        "10-hour Battery Life",
+        "Water Resistant"
+      ]
+    },
+    {
+      "id": "p002",
+      "name": "Organic Cotton T-shirt",
+      "category": "Apparel",
+      "price": 24.50,
+      "in_stock": false,
+      "ratings": {
+        "average": 4.8,
+        "review_count": 50
+      },
+      "features": [
+        "100% Organic Cotton",
+        "Unisex Fit",
+        "Machine Washable"
+      ]
+    },
+    {
+      "id": "p003",
+      "name": "Stainless Steel Water Bottle",
+      "category": "Home Goods",
+      "price": 19.99,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.7,
+        "review_count": 210
+      },
+      "features": [
+        "Double-walled Insulation",
+        "Leak-proof Cap",
+        "24-ounce Capacity"
+      ]
+    },
+    {
+      "id": "p004",
+      "name": "Ergonomic Office Chair",
+      "category": "Furniture",
+      "price": 199.99,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.2,
+        "review_count": 85
+      },
+      "features": [
+        "Adjustable Lumbar Support",
+        "Mesh Back",
+        "Padded Armrests"
+      ]
+    },
+    {
+      "id": "p005",
+      "name": "Digital Smartwatch",
+      "category": "Electronics",
+      "price": 149.99,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.6,
+        "review_count": 350
+      },
+      "features": [
+        "Heart Rate Monitor",
+        "GPS Tracking",
+        "Touchscreen Display"
+      ]
+    },
+    {
+      "id": "p006",
+      "name": "Leather Bifold Wallet",
+      "category": "Accessories",
+      "price": 35.00,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.9,
+        "review_count": 95
+      },
+      "features": [
+        "Genuine Leather",
+        "RFID Blocking",
+        "Multiple Card Slots"
+      ]
+    },
+    {
+      "id": "p007",
+      "name": "Espresso Coffee Maker",
+      "category": "Kitchen Appliances",
+      "price": 89.99,
+      "in_stock": false,
+      "ratings": {
+        "average": 4.4,
+        "review_count": 150
+      },
+      "features": [
+        "15-bar Pressure Pump",
+        "Milk Frother",
+        "Removable Water Tank"
+      ]
+    },
+    {
+      "id": "p008",
+      "name": "Yoga Mat",
+      "category": "Sports & Outdoors",
+      "price": 29.99,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.7,
+        "review_count": 75
+      },
+      "features": [
+        "Non-slip Surface",
+        "Eco-friendly Material",
+        "Carrying Strap Included"
+      ]
+    },
+    {
+      "id": "p009",
+      "name": "Portable Power Bank",
+      "category": "Electronics",
+      "price": 39.99,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.6,
+        "review_count": 250
+      },
+      "features": [
+        "10,000mAh Capacity",
+        "Fast Charging",
+        "Dual USB Ports"
+      ]
+    },
+    {
+      "id": "p010",
+      "name": "Recipe Cookbook",
+      "category": "Books",
+      "price": 15.99,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.8,
+        "review_count": 30
+      },
+      "features": [
+        "Hardcover Edition",
+        "Over 100 Recipes",
+        "Color Photos"
+      ]
+    },
+    {
+      "id": "p011",
+      "name": "Gaming Keyboard",
+      "category": "Electronics",
+      "price": 79.99,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.3,
+        "review_count": 180
+      },
+      "features": [
+        "Mechanical Keys",
+        "RGB Backlighting",
+        "Programmable Macros"
+      ]
+    },
+    {
+      "id": "p012",
+      "name": "Hand-Poured Scented Candle",
+      "category": "Home Decor",
+      "price": 12.50,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.9,
+        "review_count": 65
+      },
+      "features": [
+        "Soy Wax Blend",
+        "Essential Oil Infused",
+        "40-hour Burn Time"
+      ]
+    },
+    {
+      "id": "p013",
+      "name": "Electric Toothbrush",
+      "category": "Health & Beauty",
+      "price": 45.00,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.7,
+        "review_count": 110
+      },
+      "features": [
+        "Multiple Brushing Modes",
+        "Pressure Sensor",
+        "Rechargeable Battery"
+      ]
+    },
+    {
+      "id": "p014",
+      "name": "Noise-Cancelling Earbuds",
+      "category": "Electronics",
+      "price": 129.99,
+      "in_stock": false,
+      "ratings": {
+        "average": 4.5,
+        "review_count": 205
+      },
+      "features": [
+        "Active Noise Cancellation",
+        "Wireless Charging Case",
+        "IPX4 Water Resistance"
+      ]
+    },
+    {
+      "id": "p015",
+      "name": "Dumbbell Set",
+      "category": "Sports & Outdoors",
+      "price": 75.00,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.6,
+        "review_count": 90
+      },
+      "features": [
+        "Adjustable Weights",
+        "Non-slip Grip",
+        "Compact Storage"
+      ]
+    },
+    {
+      "id": "p016",
+      "name": "Portable Blender",
+      "category": "Kitchen Appliances",
+      "price": 30.00,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.4,
+        "review_count": 45
+      },
+      "features": [
+        "USB Rechargeable",
+        "BPA-free Cup",
+        "Single-serve Design"
+      ]
+    },
+    {
+      "id": "p017",
+      "name": "Laptop Backpack",
+      "category": "Bags",
+      "price": 55.99,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.8,
+        "review_count": 160
+      },
+      "features": [
+        "Padded Laptop Compartment",
+        "Water-resistant Fabric",
+        "Ergonomic Shoulder Straps"
+      ]
+    },
+    {
+      "id": "p018",
+      "name": "Board Game: Catan",
+      "category": "Toys & Games",
+      "price": 40.00,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.9,
+        "review_count": 300
+      },
+      "features": [
+        "Strategy & Resource Management",
+        "For 3-4 Players",
+        "Expandable Gameplay"
+      ]
+    },
+    {
+      "id": "p019",
+      "name": "Smart LED Light Bulb",
+      "category": "Home Automation",
+      "price": 15.00,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.6,
+        "review_count": 70
+      },
+      "features": [
+        "Voice Assistant Compatible",
+        "Adjustable Color & Brightness",
+        "Energy Efficient"
+      ]
+    },
+    {
+      "id": "p020",
+      "name": "Men's Casual Sneakers",
+      "category": "Shoes",
+      "price": 65.00,
+      "in_stock": true,
+      "ratings": {
+        "average": 4.5,
+        "review_count": 95
+      },
+      "features": [
+        "Breathable Mesh Upper",
+        "Memory Foam Insole",
+        "Durable Rubber Outsole"
+      ]
+    }
+  ]
+}

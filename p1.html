@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tip Cal</title>
+</head>
+<body>
+    <h2>Tip Cal</h2>
+    <p>Enter bill</p>
+    <input type="text" id="bill-value">
+    <p>Enter tip </p>
+    <input type="text" id="tip">
+    <br>
+    <button id="btn1">Enter</button>
+    <p class="result"></p>
+    <script>
+        const bill=document.getElementById('bill-value');
+        const tip=document.getElementById('tip');
+        const result=document.querySelector('.result');
+        const btn1=document.getElementById('btn1');
+        function displayResult(){
+            result.innerHTML="";
+            const billElement=parseFloat(bill.value);
+            const tipElement=parseFloat(tip.value);
+            const tipValue=billElement*(tipElement/100);
+            const totalBill=tipValue+billElement;
+            result.innerHTML=`<p>"total bill $${totalBill}"</p> <p>"total tip $${tipValue}"</p> `;
+        }
+        btn1.addEventListener('click',displayResult)
+
+    </script>
+</body>
+</html>

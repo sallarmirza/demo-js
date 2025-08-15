@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Real-time Canvas Drawing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white shadow-lg rounded-2xl p-6 w-full max-w-3xl">
+    <h2 class="text-2xl font-semibold text-center mb-4">Canvas Drawing</h2>
+
+    <div class="border border-gray-300 rounded-lg overflow-hidden">
+      <canvas id="drawingCanvas" width="800" height="500" class="w-full bg-gray-200 cursor-crosshair"></canvas>
+    </div>
+
+    <div class="flex justify-between items-center mt-4">
+      <div class="flex gap-4">
+        <label class="flex items-center gap-2">
+          <span class="text-sm">Brush Size</span>
+          <input type="range" id="brushSize" min="1" max="20" value="5" class="w-32" />
+        </label>
+
+        <label class="flex items-center gap-2">
+          <span class="text-sm">Color</span>
+          <input type="color" id="brushColor" value="#000000" class="w-10 h-6 p-0 border" />
+        </label>
+      </div>
+
+      <button id="clearBtn" class="bg-black text-white px-5 py-2 rounded hover:bg-gray-800 transition">
+        Clear Canvas
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("drawingCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let isDrawing = false;
+    let brushSize = document.getElementById("brushSize").value;
+    let brushColor = document.getElementById("brushColor").value;
+
+    canvas.addEventListener("mousedown", (e) => {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.offsetX, e.offsetY);
+    });
+
+    canvas.addEventListener("mousemove", (e) => {
+      if (isDrawing) {
+        ctx.lineTo(e.offsetX, e.offsetY);
+        ctx.strokeStyle = brushColor;
+        ctx.lineWidth = brushSize;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      }
+    });
+
+    canvas.addEventListener("mouseup", () => {
+      isDrawing = false;
+    });
+
+    canvas.addEventListener("mouseleave", () => {
+      isDrawing = false;
+    });
+
+    document.getElementById("brushSize").addEventListener("input", (e) => {
+      brushSize = e.target.value;
+    });
+
+    document.getElementById("brushColor").addEventListener("input", (e) => {
+      brushColor = e.target.value;
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+  </script>
+
+</body>
+</html>

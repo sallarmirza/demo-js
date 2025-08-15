@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart</title>
+  </head>
+  <body>
+    <h2>Carts</h2>
+    <button>Cart <span id="cartCount">0</span></button>
+    <div class="products-section"></div>
+    <div class="toast"></div>
+    <script>
+      const productsSection = document.querySelector(".products-section");
+
+      async function renderProducts() {
+        try {
+          const response = await fetch("productsData.json");
+
+          if (!response.ok) {
+            console.log("response not fetched");
+            return;
+          }
+
+          const productsData = await response.json();
+          const products = productsData.products;
+
+          function displayProducts(productsArray) {
+            productsSection.innerHTML = "";
+            productsArray.forEach((product) => {
+              const productDiv = document.createElement("div");
+              // Corrected button syntax: using a proper closing tag.
+              // Also removed the duplicate price paragraph.
+              productDiv.innerHTML = `
+                <h2>${product.name}</h2>
+                <p>${product.price}</p>
+                <button id="add-to-cart${product.id}" data-product-id="${product.id}">
+                  Add to Cart
+                </button>
+              `;
+              productsSection.append(productDiv);
+            });
+          }
+
+          // Call the function to display products after data is fetched
+          displayProducts(products);
+        } catch (error) {
+          // Corrected catch block to properly handle the error object
+          console.error("error found:", error);
+        }
+      }
+
+      // Correctly call the function once, outside of its own definition
+      renderProducts();
+      const cartCount=document.getElementById('cartCount')
+      const addCart=document.querySelector('.add-to-cart');
+      function addtoCart(productId){
+        
+        const cart=localStorage.getItem('cart') || [];
+        const product=products.find(p=>p.id===productId);
+        if(product){
+            cart.push(productId);
+            localStorage.setItem('cart',JSON.stringify(cart));
+            updateCartCount();
+
+        }
+
+
+
+      }
+      function updateCartCount(){
+// s
+      }
+    </script>
+  </body>
+</html>

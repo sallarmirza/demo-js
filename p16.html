@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <h2>WhiteBoard</h2>
+    <canvas width="700" height="400" id="drawingCanvas" style="border: solid black 2px;"></canvas>
+    <p>Brush</p>
+    <input type="color" value="#000000" id="brushColor">
+    <script>
+        let drawingCanvas=document.querySelector('.drawingCanvas');
+        let brushColor=document.getElementById('brushColor');
+        let ctx=drawingCanvas.getContext('2d');
+        let isDrawing=false;
+        drawingCanvas.addEventListener('mousedown',(e)=>{
+            isDrawing=true;
+            ctx.beginPath();
+            ctx.moveTo(e.offSetX,e.offSetY);
+        })
+        drawingCanvas.addEventListener('mousemove',(e)=>{
+            if(isDrawing){
+                
+            }
+        })
+
+
+
+    </script>
+    
+</body>
+</html>

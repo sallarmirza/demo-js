@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add To Cart Functionality</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .header h2 {
+            font-size: 1.875rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cart-btn {
+            position: relative;
+            background-color: #4f46e5;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+        }
+        .product-grid {
+            display: grid;
+            gap: 24px;
+            grid-template-columns: repeat(3, 1fr);
+        }
+        .product-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 20px;
+            background-color: white;
+            transition: box-shadow 0.3s;
+        }
+        .product-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .product-card .name {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        .product-card .category {
+            font-size: 0.75rem;
+            background-color: #eef2ff;
+            color: #4f46e5;
+            padding: 2px 8px;
+            border-radius: 9999px;
+        }
+        .product-card .price {
+            font-size: 1.125rem;
+            color: #10b981;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+        .add-btn {
+            width: 100%;
+            background-color: #4f46e5;
+            color: white;
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s;
+        }
+        .add-btn:hover {
+            background-color: #4338ca;
+        }
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 384px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -4px 0 12px rgba(0, 0, 0, 0.1);
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 50;
+            overflow-y: auto;
+            border-left: 1px solid #e5e7eb;
+        }
+        .cart-panel.open {
+            transform: translateX(0);
+        }
+        .cart-header {
+            padding: 16px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f3f4f6;
+        }
+        .cart-items {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .cart-item {
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            border-radius: 4px;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            background-color: white;
+        }
+        .cart-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        .cart-item-info p {
+            margin: 0;
+        }
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .quantity-btn {
+            background-color: #e5e7eb;
+            padding: 2px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+        }
+        .total-price {
+            padding: 16px;
+            border-top: 1px solid #e5e7eb;
+            background-color: #f3f4f6;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #10b981;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 4px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h2>Add To Cart Functionality</h2>
+            <div>
+                <button id="cartBtn" class="cart-btn">
+                    Cart (<span id="cartCount">0</span>)
+                </button>
+            </div>
+        </div>
+
+        <div id="productList" class="product-grid"></div>
+    </div>
+
+    <div id="cartPanel" class="cart-panel">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button onclick="toggleCart(false)" style="font-size: 24px; cursor: pointer; border: none; background: transparent;">&times;</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="total-price">
+            Total: Rs. <span id="cartTotal">0</span>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">
+        Product added to cart!
+    </div>
+
+    <script>
+        // Array of product objects
+        const products = [
+            { id: 1, name: "Smartphone", category: "Electronics", price: 500 },
+            { id: 2, name: "T-Shirt", category: "Clothing", price: 20 },
+            { id: 3, name: "Laptop", category: "Electronics", price: 1200 },
+            { id: 4, name: "Novel", category: "Books", price: 15 },
+            { id: 5, name: "Headphones", category: "Electronics", price: 150 },
+            { id: 6, name: "Jacket", category: "Clothing", price: 60 }
+        ];
+
+        // The cart array to hold products that have been added
+        const cart = [];
+
+        // Get references to key HTML elements
+        const productList = document.getElementById("productList");
+        const cartCount = document.getElementById("cartCount");
+        const cartItems = document.getElementById("cartItems");
+        const cartTotal = document.getElementById("cartTotal");
+        const toast = document.getElementById("toast");
+        const cartPanel = document.getElementById("cartPanel");
+
+        // Event listener to open the cart panel when the "Cart" button is clicked
+        document.getElementById("cartBtn").addEventListener("click", () => toggleCart(true));
+
+        // Function to show or hide the cart sidebar panel
+        function toggleCart(show) {
+            cartPanel.classList.toggle("open", show);
+        }
+
+        // Function to display a brief toast notification at the bottom right
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add("show");
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 3000); // Hide the toast after 3 seconds
+        }
+
+        // Function to update the number of items in the cart display
+        function updateCartCount() {
+            // Calculate total quantity by summing the 'quantity' property of each item in the cart array
+            const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalQty;
+        }
+
+        // Function to render the cart items and total price in the cart sidebar
+        function updateCartUI() {
+            cartItems.innerHTML = ""; // Clear existing cart items
+            let total = 0;
+
+            // Display a message if the cart is empty
+            if (cart.length === 0) {
+                cartItems.innerHTML = "<p style='color: #6b7280;'>Your cart is empty.</p>";
+                cartTotal.textContent = "0";
+                return;
+            }
+
+            // Loop through each item in the cart array and create HTML for it
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                const div = document.createElement("div");
+                div.className = "cart-item";
+                div.innerHTML = `
+                    <div class="cart-item-header">
+                        <div class="cart-item-info">
+                            <p class="name" style="font-weight: 500; font-size: 1rem;">${item.name}</p>
+                            <p style="font-size: 0.875rem; color: #6b7280;">Price: Rs. ${item.price}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" style="color: #ef4444; cursor: pointer; border: none; background: transparent; font-size: 1.5rem;">&times;</button>
+                    </div>
+                    <div class="cart-item-controls">
+                        <div class="quantity-controls">
+                            <button onclick="changeQuantity(${index}, -1)" class="quantity-btn">−</button>
+                            <span style="min-width: 24px; text-align: center; font-weight: 600;">${item.quantity}</span>
+                            <button onclick="changeQuantity(${index}, 1)" class="quantity-btn">+</button>
+                        </div>
+                        <span style="font-weight: bold; color: #10b981;">Rs. ${item.price * item.quantity}</span>
+                    </div>
+                `;
+                cartItems.appendChild(div);
+            });
+
+            cartTotal.textContent = total; // Update the cart total
+        }
+
+        // Main function to add a product to the cart
+        function addToCart(productId) {
+            // Find the product in the products array
+            const product = products.find(p => p.id === productId);
+            // Check if the product already exists in the cart
+            const existing = cart.find(item => item.id === productId);
+
+            if (existing) {
+                // If it exists, just increment the quantity
+                existing.quantity += 1;
+            } else {
+                // If it's a new item, add it to the cart with a quantity of 1
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            updateCartCount(); // Update the cart icon number
+            updateCartUI(); // Re-render the cart sidebar content
+            showToast(`${product.name} added to cart!`); // Show a notification
+        }
+
+        // Function to remove an item from the cart based on its index
+        function removeFromCart(index) {
+            cart.splice(index, 1); // Remove the item from the array
+            updateCartCount();
+            updateCartUI();
+        }
+
+        // Function to increase or decrease the quantity of a cart item
+        function changeQuantity(index, delta) {
+            if (cart[index]) {
+                cart[index].quantity += delta;
+                // If quantity drops to 0 or below, remove the item
+                if (cart[index].quantity <= 0) {
+                    cart.splice(index, 1);
+                }
+                updateCartCount();
+                updateCartUI();
+            }
+        }
+
+        // Function to render the product cards on the main page
+        function renderProducts() {
+            productList.innerHTML = "";
+            products.forEach(p => {
+                const div = document.createElement("div");
+                div.className = "product-card";
+                div.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                        <div class="name">${p.name}</div>
+                        <span class="category">${p.category}</span>
+                    </div>
+                    <div class="price">Rs. ${p.price}</div>
+                    <button onclick="addToCart(${p.id})" class="add-btn">
+                        Add to Cart
+                    </button>
+                `;
+                productList.appendChild(div);
+            });
+        }
+
+        // Initial calls to set up the page
+        renderProducts();
+        updateCartCount();
+        updateCartUI();
+    </script>
+</body>
+</html>

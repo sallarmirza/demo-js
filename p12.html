@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome</title>
+</head>
+<body>
+    <h2>Welcome!</h2>
+    <hr>
+    <div id="userInfoDisplay"></div>
+
+    <script>
+        // Get the data from localStorage using the key 'userInfo'
+        const storedUserInfo = localStorage.getItem('userInfo');
+
+        if (storedUserInfo) {
+            // Parse the JSON string back into a JavaScript object
+            const user = JSON.parse(storedUserInfo);
+
+            // Display the username on the page
+            const displayElement = document.getElementById('userInfoDisplay');
+            displayElement.textContent = `Hello, ${user.username}! You are logged in.`;
+        } else {
+            const displayElement = document.getElementById('userInfoDisplay');
+            displayElement.textContent = 'No user information found. Please log in.';
+        }
+    </script>
+</body>
+</html>

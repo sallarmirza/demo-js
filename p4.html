@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Display Products</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f9f9f9;
+    }
+
+    nav {
+      margin-bottom: 20px;
+    }
+
+    input[type="search"] {
+      padding: 8px;
+      width: 200px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 8px 12px;
+      background-color: orange;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .product-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .product-card {
+      background-color: white;
+      padding: 16px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      width: 220px;
+      box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .product-card:hover {
+      transform: scale(1.03);
+    }
+
+    .product-card h3 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    .product-card .price {
+      color: green;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .product-card .category,
+    .product-card .stock {
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <input type="search" id="search-bar" />
+    <button id="search-btn">Search</button>
+  </nav>
+
+  <h2>Products</h2>
+  <select name="" id="category-filter">
+    <option value="All">All</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Furniture">Furniture</option>
+    <option value="Books">Books</option>
+    <option value="Accessories">Accessories</option>
+    <option value="Sports & Outdoors">Sports & Outdoors</option>
+  </select>
+  <select  id="price-filter">
+    <option value="default">default</option>
+    <option value="low-high">low-high</option>
+    <option value="high-low">high-low</option>
+  </select>
+  <div class="product-list"></div>
+
+  <script>
+    const productList = document.querySelector(".product-list");
+
+    fetch("productsData.json")
+      .then((res) => res.json())
+      .then((data) => {
+        const products = data.products;
+
+        displayProducts(products);
+
+        function displayProducts(products) {
+          productList.innerHTML = "";
+          products.forEach((product) => {
+            const productElement = document.createElement("div");
+            productElement.classList.add("product-card");
+            productElement.innerHTML = `
+              <h3>${product.name}</h3>
+              <p class="price">$${product.price}</p>
+              <p class="category">Category: ${product.category}</p>
+              <p class="stock">${product.in_stock ? "✅ In Stock" : "❌ Out of Stock"}</p>
+            `;
+            productList.append(productElement);
+          });
+        }
+
+        const searchBar = document.getElementById("search-bar");
+        const searchBtn = document.getElementById("search-btn");
+        searchBtn.addEventListener("click", () => {
+          const searchQuery = searchBar.value.toLowerCase();
+          const filtered = products.filter((product) => {
+            return product.name.toLowerCase().includes(searchQuery);
+          });
+          displayProducts(filtered);
+        });
+        const categoryFilter=document.getElementById('category-filter');
+        categoryFilter.addEventListener('change',()=>{
+            const selectedCategory=categoryFilter.value;
+            const filteredCategory=products.filter(product=>
+                selectedCategory==='All' || product.category===selectedCategory
+            )
+            displayProducts(filteredCategory);
+        })
+        const priceFilter=document.getElementById('price-filter');
+        priceFilter.addEventListener('change',()=>{
+            let sortedProducts=[...products];
+            const priceFilterElement=priceFilter.value;
+            if(priceFilterElement==='low-high'){
+                sortedProducts.sort((a,b)=>a.price-b.price);
+            }
+            if(priceFilterElement==='high-low'){
+                sortedProducts.sort((a,b)=>b.price-a.price);
+            }
+            displayProducts(sortedProducts);
+        })
+      });
+  </script>
+</body>
+</html>

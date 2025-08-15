@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Username Validation Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <div class="container mt-5">
+    <div class="card shadow p-4">
+      <h3 class="mb-4">Register</h3>
+      <form id="registerForm">
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" id="username" name="username" class="form-control" required>
+          <div class="invalid-feedback" id="usernameError">
+            Username must be 8 characters, and include at least 1 lowercase, 1 uppercase, and 1 special character.
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('registerForm');
+    const username = document.getElementById('username');
+    const usernameError = document.getElementById('usernameError');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); // Stop form submission
+
+      const usernameValue = username.value;
+
+      // Regex for 8 characters, 1 lowercase, 1 uppercase, 1 special char
+      const usernameRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_])[A-Za-z\d\W_]{8}$/;
+
+      if (!usernameRegex.test(usernameValue)) {
+        username.classList.add('is-invalid');
+      } else {
+        username.classList.remove('is-invalid');
+        username.classList.add('is-valid');
+
+        alert('Form submitted successfully!');
+        // You can submit the form using form.submit() here if needed
+      }
+    });
+    // 
+  </script>
+
+</body>
+</html>

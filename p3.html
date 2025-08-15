@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add To Cart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@heroicons/vue@2.0.16/24/solid/index.min.js" defer></script>
+  <style>
+    .glass {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body class="bg-gray-200 text-gray-800 relative min-h-screen">
+
+  <div class="max-w-7xl mx-auto px-4 py-6">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-3xl font-bold flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h14l-1.35 6.45a1 1 0 01-.98.75H7.83a1 1 0 01-.98-.8L4 4H2"/>
+        </svg>
+        add to cart working
+      </h2>
+      <div class="sticky top-2 z-40">
+        <button id="cartBtn" class="relative bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 flex items-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M16 11V9a4 4 0 10-8 0v2a2 2 0 00-2 2v4h12v-4a2 2 0 00-2-2z" />
+          </svg>
+          Cart (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <input id="searchInput" type="text" placeholder="Search product name..."
+             class="w-full p-3 border rounded shadow-sm focus:ring-2 focus:ring-indigo-400" />
+      <select id="categoryFilter" class="w-full p-3 border rounded shadow-sm">
+        <option value="All">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Books">Books</option>
+      </select>
+      <select id="sortFilter" class="w-full p-3 border rounded shadow-sm">
+        <option value="default">Sort by</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+      </select>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productList" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div id="cartPanel" class="fixed top-0 right-0 w-full sm:w-96 h-full bg-white shadow-xl transform translate-x-full transition-transform duration-300 z-50 overflow-y-auto border-l border-gray-300">
+    <div class="p-4 border-b flex justify-between items-center bg-gray-100">
+      <h3 class="text-xl font-bold flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-600" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16 11V9a4 4 0 10-8 0v2a2 2 0 00-2 2v4h12v-4a2 2 0 00-2-2z" />
+        </svg>
+        Your Cart
+      </h3>
+      <button onclick="toggleCart(false)" class="text-gray-600 hover:text-red-500 text-2xl">&times;</button>
+    </div>
+    <div id="cartItems" class="p-4 space-y-4"></div>
+    <div class="p-4 border-t bg-gray-100">
+      <p class="text-lg font-semibold">Total: Rs. <span id="cartTotal">0</span></p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-green-600 text-white px-4 py-3 rounded shadow-2xl text-sm font-medium flex items-center gap-2 opacity-0 transition-opacity duration-500 pointer-events-none">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    </svg>
+    Product added to cart!
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Smartphone", category: "Electronics", price: 500 },
+      { id: 2, name: "T-Shirt", category: "Clothing", price: 20 },
+      { id: 3, name: "Laptop", category: "Electronics", price: 1200 },
+      { id: 4, name: "Novel", category: "Books", price: 15 },
+      { id: 5, name: "Headphones", category: "Electronics", price: 150 },
+      { id: 6, name: "Jacket", category: "Clothing", price: 60 }
+    ];
+
+    const cart = [];
+    const productList = document.getElementById("productList");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const sortFilter = document.getElementById("sortFilter");
+    const searchInput = document.getElementById("searchInput");
+    const cartCount = document.getElementById("cartCount");
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+    const toast = document.getElementById("toast");
+
+    document.getElementById("cartBtn").addEventListener("click", () => toggleCart(true));
+
+    function toggleCart(show) {
+      const panel = document.getElementById("cartPanel");
+      panel.classList.toggle("translate-x-full", !show);
+    }
+
+    function showToast(message) {
+      toast.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+        ${message}`;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 3000);
+    }
+
+    function updateCartCount() {
+      const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCount.textContent = totalQty;
+    }
+
+    function updateCartUI() {
+      cartItems.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = "<p class='text-gray-500'>Your cart is empty.</p>";
+        cartTotal.textContent = "0";
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+        const div = document.createElement("div");
+        div.className = "border p-3 rounded shadow bg-white";
+
+        div.innerHTML = `
+          <div class="flex justify-between items-center mb-2">
+            <div>
+              <p class="font-medium text-base">${item.name}</p>
+              <p class="text-sm text-gray-500">Price: Rs. ${item.price}</p>
+            </div>
+            <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700 text-xl">&times;</button>
+          </div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <button onclick="changeQuantity(${index}, -1)" class="bg-gray-200 px-2 rounded hover:bg-gray-300">−</button>
+              <span class="min-w-[24px] text-center font-semibold">${item.quantity}</span>
+              <button onclick="changeQuantity(${index}, 1)" class="bg-gray-200 px-2 rounded hover:bg-gray-300">+</button>
+            </div>
+            <span class="text-right font-bold text-green-600">Rs. ${item.price * item.quantity}</span>
+          </div>
+        `;
+        cartItems.appendChild(div);
+      });
+
+      cartTotal.textContent = total;
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const existing = cart.find(item => item.id === productId);
+
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+
+      updateCartCount();
+      updateCartUI();
+      showToast(${product.name} added to cart!);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartCount();
+      updateCartUI();
+    }
+
+    function changeQuantity(index, delta) {
+      if (cart[index]) {
+        cart[index].quantity += delta;
+        if (cart[index].quantity <= 0) {
+          cart.splice(index, 1);
+        }
+        updateCartCount();
+        updateCartUI();
+      }
+    }
+
+    function renderProducts(filteredProducts) {
+      productList.innerHTML = "";
+      if (filteredProducts.length === 0) {
+        productList.innerHTML = <p class="col-span-3 text-center text-gray-500">No products found.</p>;
+        return;
+      }
+
+      filteredProducts.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "glass rounded-lg shadow-lg p-5 transition hover:shadow-2xl backdrop-blur-md";
+        div.innerHTML = `
+          <div class="flex justify-between items-start mb-2">
+            <div class="text-xl font-semibold">${p.name}</div>
+            <span class="text-xs bg-indigo-100 text-indigo-600 px-2 py-1 rounded-full">${p.category}</span>
+          </div>
+          <div class="text-lg text-green-600 font-bold mb-4">Rs. ${p.price}</div>
+          <button onclick="addToCart(${p.id})"
+                  class="w-full bg-gradient-to-r from-indigo-500 to-indigo-700 hover:from-indigo-600 hover:to-indigo-800 transition-all text-white py-2 rounded-lg font-medium shadow-md hover:shadow-lg">
+            Add to Cart
+          </button>
+        `;
+        productList.appendChild(div);
+      });
+    }
+
+    function filterAndSortProducts() {
+      const selectedCategory = categoryFilter.value;
+      const selectedSort = sortFilter.value;
+      const searchText = searchInput.value.toLowerCase();
+
+      let filtered = products.filter(p => {
+        const matchesCategory = selectedCategory === "All" || p.category === selectedCategory;
+        const matchesSearch = p.name.toLowerCase().includes(searchText);
+        return matchesCategory && matchesSearch;
+      });
+
+      if (selectedSort === "low-high") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (selectedSort === "high-low") {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      renderProducts(filtered);
+    }
+
+    categoryFilter.addEventListener("change", filterAndSortProducts);
+    sortFilter.addEventListener("change", filterAndSortProducts);
+    searchInput.addEventListener("input", filterAndSortProducts);
+
+    renderProducts(products);
+    updateCartCount();
+    updateCartUI();
+  </script>
+</body>
+</html>

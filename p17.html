@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>prices</h2>
+    <hr />
+    <form>
+      <label for="price1">Price 1</label>
+      <input type="text" id="price1" />
+      <br />
+      <label for="price2">Price 2</label>
+      <input type="text" id="price2" />
+      <br />
+      <label for="price3">Price 3</label>
+      <input type="text" id="price3" />
+      <br />
+      <button id="sub-btn">Submit</button>
+    </form>
+    <script>
+      const subBtn = document.getElementById("sub-btn");
+
+      subBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        const price1 = document.getElementById("price1").value;
+        const price2 = document.getElementById("price2").value;
+        const price3 = document.getElementById("price3").value;
+        const priceOne = parseFloat(price1);
+        const priceTwo = parseFloat(price2);
+        const priceThree = parseFloat(price3);
+        let priceArray = [priceOne, priceTwo, priceThree];
+        console.log(priceArray);
+        let mapArray=priceArray.map(p=>p*2);
+        console.log(mapArray);
+        let tax=18;
+        let reduceArray=priceArray.reduce((sum,mapArray)=>sum+mapArray)
+      });
+    </script>
+  </body>
+</html>
